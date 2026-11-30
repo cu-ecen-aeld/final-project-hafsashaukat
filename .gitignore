@@ -18,3 +18,10 @@
 /application/environmental_monitor
 
 environmental_data.csv
+
+# Networking build artifacts
+/network/server
+/network/client
+/network/server_arm64
+/network/client_arm64
+/network/simulated_sensor.txt
