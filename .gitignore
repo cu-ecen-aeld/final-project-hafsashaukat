@@ -1,0 +1,13 @@
+# Private Wi-Fi configuration
+/buildroot/board/raspberrypi4/rootfs_overlay/etc/wpa_supplicant.conf
+# Local SSH authentication configuration
+/buildroot/board/raspberrypi4/rootfs_overlay/root/.ssh/
+# Generated kernel module build files
+/driver/*.o
+/driver/*.ko
+/driver/*.mod
+/driver/*.mod.c
+/driver/.*.cmd
+/driver/Module.symvers
+/driver/modules.order
+/driver/.tmp_versions/

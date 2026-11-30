@@ -1,0 +1,46 @@
+#!/bin/sh
+
+case "$1" in
+    start)
+        echo "Starting Wi-Fi..."
+
+        modprobe brcmfmac || exit 1
+
+        # Wait for the wireless interface
+        for i in $(seq 1 20); do
+            [ -d /sys/class/net/wlan0 ] && break
+            sleep 1
+        done
+
+        if [ ! -d /sys/class/net/wlan0 ]; then
+            echo "Wi-Fi interface not found"
+            exit 1
+        fi
+
+        ip link set wlan0 up || exit 1
+
+        wpa_supplicant -B -i wlan0 \
+            -c /etc/wpa_supplicant.conf || exit 1
+
+        udhcpc -b -i wlan0
+        ;;
+
+    stop)
+        echo "Stopping Wi-Fi..."
+        killall udhcpc 2>/dev/null
+        killall wpa_supplicant 2>/dev/null
+        ip link set wlan0 down
+        ;;
+
+    restart)
+        "$0" stop
+        "$0" start
+        ;;
+
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+
+exit 0
