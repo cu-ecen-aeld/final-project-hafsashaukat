@@ -5,7 +5,7 @@
 obj-m += bme280_driver.o
 
 # buildroot output directory
-BUILDROOT_OUTPUT := $(HOME)/Desktop/final-project-buildroot-output
+BUILDROOT_OUTPUT ?= $(HOME)/Desktop/final-project-buildroot-output
 
 # linux kernel build directory
 KERNEL_DIR := $(BUILDROOT_OUTPUT)/build/linux-custom
