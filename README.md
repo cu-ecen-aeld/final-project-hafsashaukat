@@ -155,7 +155,8 @@ sudo apt update
 sudo apt install -y \
     build-essential git wget cpio unzip rsync \
     bc file python3 libncurses-dev libssl-dev \
-    flex bison
+    flex bison patch gzip bzip2 tar perl \
+    sed findutils diffutils which
 ```
 
 Clone the project repository:
@@ -179,6 +180,12 @@ tar -xzf buildroot-2024.02.13.tar.gz
 ```
 
 The project uses an external Buildroot configuration tree stored in the project repository.
+
+The Makefiles use `~/Desktop/final-project-buildroot-output`
+as the default Buildroot output directory. If a different
+output directory is used, specify it when compiling:
+
+make BUILDROOT_OUTPUT=/path/to/buildroot-output
 
 ## 9. Buildroot Configuration and Image Creation
 
